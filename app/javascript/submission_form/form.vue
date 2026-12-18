@@ -723,6 +723,7 @@ import FormCompleted from './completed'
 import { IconInnerShadowTop, IconArrowsDiagonal, IconWritingSign, IconArrowsDiagonalMinimize2 } from '@tabler/icons-vue'
 import AppearsOn from './appears_on'
 import i18n from './i18n'
+import { notifySapirParent } from './sapir_embed_bridge'
 import { sanitizeUrl } from '@braintree/sanitize-url'
 
 if (typeof URL.canParse !== 'function') {
@@ -1905,6 +1906,11 @@ export default {
       if (this.nativePlatform) {
         window.webkit?.messageHandlers?.native?.postMessage({ type: 'stale' })
       }
+
+      notifySapirParent('completed', {
+        submissionId: this.submitter?.submission_id,
+        submitterSlug: this.submitter?.slug
+      })
 
       if (resp?.text) {
         const respData = await resp.text()

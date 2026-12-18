@@ -34,6 +34,9 @@ Rails.application.routes.draw do
       end
     end
     resources :templates, only: %i[update show index destroy] do
+      collection do
+        post :pdf, to: 'templates_pdf#create'
+      end
       resources :clone, only: %i[create], controller: 'templates_clone'
       resources :submissions, only: %i[index create]
     end

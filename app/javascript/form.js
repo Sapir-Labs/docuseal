@@ -3,6 +3,7 @@ import './native'
 import { createApp, reactive } from 'vue'
 
 import Form from './submission_form/form'
+import { emitInitialSapirEmbedEvents, startSapirResizeObserver } from './submission_form/sapir_embed_bridge'
 import DownloadButton from './elements/download_button'
 import ToggleSubmit from './elements/toggle_submit'
 import FetchForm from './elements/fetch_form'
@@ -78,3 +79,14 @@ safeRegisterElement('submission-form', class extends HTMLElement {
     this.appElem?.remove()
   }
 })
+
+const initSapirEmbedBridge = () => {
+  emitInitialSapirEmbedEvents()
+  startSapirResizeObserver()
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSapirEmbedBridge, { once: true })
+} else {
+  initSapirEmbedBridge()
+}
